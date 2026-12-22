@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Souvik Debnath">
+<title>THE MYSTERY BOX — An Original Creation by Souvik</title>
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-skin="royal">
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<div id="stage" class="big">
+  <div class="shadow"></div>
+  <div class="sc"><div class="float" title="Drag to rotate. Tap to open or close the lid.">
+    <div id="box"></div>
+    <div class="gift" id="gift">✨</div>
+  </div></div>
+</div>
+
+<nav id="tools" aria-label="Controls">
+  <button class="ico" id="mute" data-act="mute" aria-label="Toggle music">🔇</button>
+  <button class="ico" data-act="settings" aria-label="Settings">⚙</button>
+  <button class="ico" data-act="help" aria-label="How to play">?</button>
+</nav>
+
+<main id="app">
+  <section id="welcome" class="screen on welcome">
+    <p class="tag signature-tag">An Original Creation by Souvik</p>
+    <h1 class="title">THE MYSTERY BOX</h1>
+    <p class="sub">Solve the riddles. Break every lock. Open the surprise.</p>
+    <div class="btns">
+      <button class="btn pri" data-act="start">▶ Start game</button>
+      <button class="btn" data-act="daily" id="dailyBtn">☀ Daily mystery</button>
+      <button class="btn" data-act="collect">🏆 Collection</button>
+    </div>
+    <p class="hint">Drag the box to rotate it. Tap it to open or close the lid.</p>
+  </section>
+
+  <section id="setup" class="screen">
+    <div class="panel glass">
+      <h2>Choose your challenge</h2>
+      <h3>Difficulty</h3><div id="diffs" class="chips"></div>
+      <h3>Category</h3><div id="cats" class="grid"></div>
+      <label class="chk"><input type="checkbox" id="untimed"> Untimed mode</label>
+      <div class="row"><button class="btn" data-act="home">← Back</button><button class="btn pri" data-act="begin">Begin</button></div>
+    </div>
+  </section>
+
+  <section id="game" class="screen">
+    <div class="panel glass">
+      <div class="hud"><span>Score <b id="sc">0</b></span><span>Streak <b id="st">0</b></span><span id="lv"></span><span>Hints <b id="hn">3</b></span></div>
+      <div class="bar"><i id="tb"></i></div>
+      <div id="dots" class="dots"></div>
+      <p id="cat" class="tag"></p>
+      <h2 id="qt"></h2>
+      <div id="opts" class="opts"></div>
+      <div id="fb" class="fb" aria-live="polite"></div>
+      <div class="row"><button class="btn sm" data-act="hint">💡 Hint</button><button class="btn pri" data-act="next" id="nx" hidden>Next</button><button class="btn sm" data-act="home">Quit</button></div>
+    </div>
+  </section>
+
+  <section id="between" class="screen">
+    <div class="panel glass center"><h2 id="bt"></h2><p id="bp"></p><div class="row"><button class="btn pri" data-act="cont" id="bc"></button></div></div>
+  </section>
+
+  <section id="finale" class="screen welcome"><h2 class="fin">The locks are breaking…</h2></section>
+</main>
+
+<div id="modal" hidden><div class="card glass" role="dialog" aria-modal="true"><div id="mbody"></div></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<footer id="sig">Created &amp; Designed by <b>Souvik Debnath</b> · © <span id="yr"></span> The Mystery Box</footer>
+<script src="script.js"></script>
+</body>
+</html>
